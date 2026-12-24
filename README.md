@@ -1,3 +1,9 @@
+> [!NOTE]
+> This is a fork of [Kaneo](https://github.com/usekaneo/kaneo) whose board is
+> served by [Calque](https://github.com/calque-sh/calque). It is an example of
+> adding Calque to an existing application, not a version of Kaneo to use. See
+> [pilot/README.md](pilot/README.md).
+
 <p align="center">
   <a href="https://kaneo.app">
     <img src="https://assets.kaneo.app/logo-text.png" alt="Kaneo's logo" width="450" />

@@ -122,3 +122,9 @@ minimumReleaseAgeExclude:
   - minimatch@11.0.4
   - qs@6.16.2
   - seroval@1.6.11
+  - "@calque/client@0.8.0"
+  - "@calque/config@0.8.0"
+  - "@calque/core@0.8.0"
+  - "@calque/grant@0.8.0"
+  - "@calque/protocol@0.8.0"
+  - "@calque/worker@0.8.0"

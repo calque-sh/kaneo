@@ -71,6 +71,7 @@ vi.mock("react-i18next", () => ({
 vi.mock("@/hooks/queries/project/use-get-project", () => ({
   default: () => project.current,
 }));
+vi.mock("@/calque/use-live-board", () => ({ useLiveBoard: () => undefined }));
 vi.mock("@/hooks/use-project-websocket", () => ({
   useProjectWebSocket: () => undefined,
 }));

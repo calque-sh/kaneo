@@ -311,6 +311,9 @@ importers:
       '@better-auth/drizzle-adapter':
         specifier: 1.7.30
         version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.8)(kysely@0.29.4)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.15)(@opentelemetry/api@1.9.1)(@prisma/client@7.4.2(prisma@7.4.2(@types/node@26.6.5)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2))(typescript@7.0.2))(@types/pg@8.23.1)(kysely@0.29.4)(mysql2@3.24.4(@types/node@26.6.5))(pg@8.23.1)(postgres@3.4.7)(prisma@7.4.2(@types/node@26.6.5)(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.0.2)))
+      '@calque/grant':
+        specifier: 0.8.0
+        version: 0.8.0
       '@date-fns/tz':
         specifier: ^1.5.0
         version: 1.5.0
@@ -683,6 +686,9 @@ importers:
       '@better-auth/api-key':
         specifier: 1.7.30
         version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.9.1)(better-call@1.4.6(zod@4.6.7))(jose@6.2.8)(kysely@0.29.4)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(better-auth@1.7.30(patch_hash=25837707251796c09d73f6e5bbe1c2e99c5dc335cade4f57858e204dce17435a)(457f70a3fcc1265906ccd8a18f63c918))(better-call@1.4.6(zod@4.6.7))
+      '@calque/client':
+        specifier: 0.8.0
+        version: 0.8.0(@calque/config@0.8.0)(@voidzero-dev/vite-plus-core@1.6.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.0))
       '@date-fns/tz':
         specifier: ^1.5.0
         version: 1.5.0
@@ -969,6 +975,9 @@ importers:
       '@babel/core':
         specifier: ^8.0.9
         version: 8.0.10
+      '@calque/config':
+        specifier: 0.8.0
+        version: 0.8.0
       '@kaneo/editor':
         specifier: workspace:*
         version: link:../../packages/editor
@@ -2175,6 +2184,43 @@ packages:
   '@bramus/specificity@2.4.2':
     resolution: {integrity: sha512-ctxtJ/eA+t+6q2++vj5j7FYX3nRu311q1wfYH3xjlLOsczhlhxAg2FWNUXhpGvAw3BWo1xBcvOV6/YLc2r5FJw==}
     hasBin: true
+
+  '@bufbuild/protobuf@2.17.0':
+    resolution: {integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==}
+
+  '@calque/client@0.8.0':
+    resolution: {integrity: sha512-4+FxSeOonEy3MS6JoTixJfZ6qqUTJEudfGs/XZfc+WEW/y8vA+zGDttS1q8EDYXQDhYZdM/ef6+KLLusOYaIPQ==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
+    peerDependencies:
+      '@calque/config': ^0.8.0
+      vite: ^8.1.4
+    peerDependenciesMeta:
+      '@calque/config':
+        optional: true
+      vite:
+        optional: true
+
+  '@calque/config@0.8.0':
+    resolution: {integrity: sha512-AaSb0nVn1fi9gvX2sH9nvADiDZxwnWLwNVPzvSWcowVqxuyLQlBIqL1ZCAgeEzsg7I3Kt/HrskJNp71BAtoVXw==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
+    hasBin: true
+
+  '@calque/core@0.8.0':
+    resolution: {integrity: sha512-Ph+7vk3mq9qTqLMImZzvph3N0hseOdt/RlsKiHVFssAn6SnHflTjDyN7vtlHGjcd7G7XrZ/vN2b9LEB0QCt9Ew==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
+
+  '@calque/grant@0.8.0':
+    resolution: {integrity: sha512-ztCBHSJANdMX+UqCu3YAtuq55tqI5uwcIs6xoZ+yG7bzWARtl+Y6+yD81agtvfa1srLdWFfFntjDMSWMpZp2Sg==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
+    hasBin: true
+
+  '@calque/protocol@0.8.0':
+    resolution: {integrity: sha512-eiRu3wsJOe1MDWZBZbgwx9Ke+fplrIWLbGb/tLeeeRo7dd1gl9xY7XnI7pIAuOH3svlR6cgXNXv+wggNfHo5ng==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
+
+  '@calque/worker@0.8.0':
+    resolution: {integrity: sha512-WcreFzvWpewWbI71BMl4BUFXJZPO5ju4gyHoXseRx1bQdf1BKElSWCDP4GC1OGi+dTLZ5A2VCZMIUCLirdNIZw==}
+    engines: {node: ^22.23.4 || ^24.22.1 || >=26.12.1}
 
   '@chevrotain/cst-dts-gen@10.5.0':
     resolution: {integrity: sha512-lhmC/FyqQ2o7pGK4Om+hzuDrm9rhFYIJ/AXoQBeongmn870Xeb0L6oGEiuR8nohFNL5sMaQEJWCxr1oIVIVXrw==}
@@ -12905,6 +12951,34 @@ snapshots:
   '@bramus/specificity@2.4.2':
     dependencies:
       css-tree: 3.2.1
+
+  '@bufbuild/protobuf@2.17.0': {}
+
+  '@calque/client@0.8.0(@calque/config@0.8.0)(@voidzero-dev/vite-plus-core@1.6.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.0))':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
+      '@calque/core': 0.8.0
+      '@calque/protocol': 0.8.0
+      '@calque/worker': 0.8.0
+    optionalDependencies:
+      '@calque/config': 0.8.0
+      vite: '@voidzero-dev/vite-plus-core@1.6.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(typescript@7.0.2)(yaml@2.9.0)'
+
+  '@calque/config@0.8.0': {}
+
+  '@calque/core@0.8.0': {}
+
+  '@calque/grant@0.8.0': {}
+
+  '@calque/protocol@0.8.0':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
+
+  '@calque/worker@0.8.0':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
+      '@calque/core': 0.8.0
+      '@calque/protocol': 0.8.0
 
   '@chevrotain/cst-dts-gen@10.5.0':
     dependencies:

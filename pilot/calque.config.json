@@ -1,0 +1,509 @@
+{
+	"application": {
+		"id": "kaneo",
+		"version": "0.1.0"
+	},
+	"protocol": {
+		"manifest": 1,
+		"artifact": 1,
+		"changeStream": 1,
+		"mutation": 1
+	},
+	"sources": [
+		{
+			"id": "kaneo",
+			"databaseUrlEnv": "KANEO_CALQUE_DATABASE_URL",
+			"publication": "calque_kaneo",
+			"slot": "calque_kaneo_slot"
+		}
+	],
+	"scopes": [
+		{
+			"id": "member",
+			"source": "kaneo",
+			"kind": "partitioned",
+			"attribute": "scope",
+			"dataVersion": 1
+		}
+	],
+	"collections": [
+		{
+			"id": "column",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "column"
+			},
+			"columns": [
+				{
+					"name": "id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "project_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "name",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "slug",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "position",
+					"postgresType": "int4",
+					"nullable": false
+				},
+				{
+					"name": "icon",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "color",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "is_final",
+					"postgresType": "bool",
+					"nullable": false
+				},
+				{
+					"name": "created_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "updated_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["project_id", "id"],
+			"scope": "member",
+			"partitionColumn": "project_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "external_link",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "external_link"
+			},
+			"columns": [
+				{
+					"name": "id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "task_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "integration_id",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "resource_type",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "external_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "url",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "title",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "metadata",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "created_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "updated_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "scope_id",
+					"postgresType": "text",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["scope_id", "id"],
+			"scope": "member",
+			"partitionColumn": "scope_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "label",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "label"
+			},
+			"columns": [
+				{
+					"name": "id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "name",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "color",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "created_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "task_id",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "workspace_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "updated_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "deletion_started_at",
+					"postgresType": "timestamp",
+					"nullable": true
+				},
+				{
+					"name": "workspace_label_id",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "scope_id",
+					"postgresType": "text",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["scope_id", "id"],
+			"scope": "member",
+			"partitionColumn": "scope_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "member_profile",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "member_profile"
+			},
+			"columns": [
+				{
+					"name": "workspace_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "user_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "name",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "image",
+					"postgresType": "text",
+					"nullable": true
+				}
+			],
+			"primaryKey": ["workspace_id", "user_id"],
+			"scope": "member",
+			"partitionColumn": "workspace_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "project",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "project"
+			},
+			"columns": [
+				{
+					"name": "id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "workspace_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "slug",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "icon",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "name",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "description",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "created_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "is_public",
+					"postgresType": "bool",
+					"nullable": true
+				},
+				{
+					"name": "archived_at",
+					"postgresType": "timestamp",
+					"nullable": true
+				},
+				{
+					"name": "last_task_number",
+					"postgresType": "int4",
+					"nullable": false
+				},
+				{
+					"name": "position",
+					"postgresType": "int4",
+					"nullable": false
+				},
+				{
+					"name": "background_object_key",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "background_mime_type",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "background_version",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "include_subtasks",
+					"postgresType": "bool",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["id"],
+			"scope": "member",
+			"partitionColumn": "id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "task",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "task"
+			},
+			"columns": [
+				{
+					"name": "id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "project_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "position",
+					"postgresType": "int4",
+					"nullable": true
+				},
+				{
+					"name": "number",
+					"postgresType": "int4",
+					"nullable": true
+				},
+				{
+					"name": "title",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "description",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "status",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "priority",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "due_date",
+					"postgresType": "timestamp",
+					"nullable": true
+				},
+				{
+					"name": "created_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "assignee_id",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "column_id",
+					"postgresType": "text",
+					"nullable": true
+				},
+				{
+					"name": "start_date",
+					"postgresType": "timestamp",
+					"nullable": true
+				},
+				{
+					"name": "updated_at",
+					"postgresType": "timestamp",
+					"nullable": false
+				},
+				{
+					"name": "recurrence",
+					"postgresType": "jsonb",
+					"nullable": true
+				},
+				{
+					"name": "status_revision",
+					"postgresType": "int4",
+					"nullable": false
+				},
+				{
+					"name": "completed_before_archive",
+					"postgresType": "bool",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["project_id", "id"],
+			"scope": "member",
+			"partitionColumn": "project_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		},
+		{
+			"id": "task_link",
+			"source": "kaneo",
+			"kind": "table",
+			"relation": {
+				"schema": "public",
+				"table": "task_link"
+			},
+			"columns": [
+				{
+					"name": "scope_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "relation_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "task_is",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "task_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "other_task_id",
+					"postgresType": "text",
+					"nullable": false
+				},
+				{
+					"name": "relation_type",
+					"postgresType": "text",
+					"nullable": false
+				}
+			],
+			"primaryKey": ["scope_id", "relation_id", "task_is"],
+			"scope": "member",
+			"partitionColumn": "scope_id",
+			"adapter": "direct-columnar",
+			"encoding": "calque-columnar"
+		}
+	],
+	"commands": []
+}

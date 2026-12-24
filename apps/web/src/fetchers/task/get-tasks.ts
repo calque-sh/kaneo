@@ -1,5 +1,7 @@
 import { client } from "@kaneo/libs";
 import type { InferResponseType } from "hono/client";
+import { readBoard } from "@/calque/board";
+import { calqueIsOn, currentWorkspaceId } from "@/calque/client";
 import { HttpError } from "@/lib/http-error";
 import { loadBoardPages } from "./load-board-pages";
 
@@ -13,6 +15,12 @@ async function getTasks(
     >["data"],
   ) => void,
 ) {
+  const workspaceId = calqueIsOn ? currentWorkspaceId() : undefined;
+  if (workspaceId) {
+    const board = await readBoard(workspaceId, projectId);
+    if (!board) throw new HttpError(404, "Project not found");
+    return board as never;
+  }
   return loadBoardPages(
     async (page, relatedPage) => {
       const response = await client.task.tasks[":projectId"].$get(

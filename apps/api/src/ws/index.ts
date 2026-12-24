@@ -1,3 +1,4 @@
+import { revokeGrants } from "../calque/grants";
 import { deliverInOrder } from "./deliver-in-order";
 import { workspaceIsActive } from "../workspace/archive/active-workspace-sql";
 import { syncWorkspaceAccess } from "./workspace-access";
@@ -642,6 +643,7 @@ export async function revokeWorkspaceConnections(
       console.error("Failed to read role after membership removal:", error);
     }
   }
+  void revokeGrants(userId);
   const reason = options.reason ? { reason: options.reason } : {};
   deliverToLocalUserConnections(userId, {
     type: "WORKSPACE_ACCESS_REVOKED",

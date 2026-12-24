@@ -9,9 +9,12 @@ const apiUrl = resolveApiBaseUrl(import.meta.env.VITE_API_URL);
 // Generate once per tab load
 export const windowId = Math.random().toString(36).substring(2, 11);
 
+/** What a write waits for before its caller hears of it, when anything does. */
+export const afterWrite: { wait?: () => Promise<void> } = {};
+
 export const client = hc<AppType>(apiUrl, {
-  fetch: (input: RequestInfo | URL, init?: RequestInit) => {
-    return fetch(input, {
+  fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+    const response = await fetch(input, {
       ...init,
       headers: {
         ...init?.headers,
@@ -27,5 +30,8 @@ export const client = hc<AppType>(apiUrl, {
       }
       throw error;
     });
+    if (response.ok && init?.method && init.method !== "GET")
+      await afterWrite.wait?.();
+    return response;
   },
 });

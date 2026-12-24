@@ -7,6 +7,7 @@ import activity from "./activity";
 import admin from "./admin";
 import billing from "./billing";
 import calendarFeed from "./calendar-feed";
+import calque from "./calque";
 import column from "./column";
 import comment from "./comment";
 import customField from "./custom-field";
@@ -106,6 +107,7 @@ export function registerAuthenticatedRoutes(api: OpenAPIHono<ApiEnvironment>) {
   const importApi = api.route("/import", importRoutes);
   const userApi = api.route("/user", user);
   const adminApi = api.route("/admin", admin);
+  api.route("/calque", calque);
   const pluginApi = api.route("/plugins", pluginRoutes);
   api.all("/plugins/:pluginId/*", dispatchPluginRoute);
 
