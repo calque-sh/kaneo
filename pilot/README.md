@@ -17,6 +17,7 @@ You need Docker, Node.js 24 and pnpm. The ports are 1337, 5173, 8797 and 25491.
 
 ```sh
 pnpm install
+pnpm build:dependencies # Kaneo's own packages
 ./pilot/setup.sh      # a disposable PostgreSQL and the keys
 ./pilot/api.sh        # Kaneo's API, in its own terminal; creates the tables
 ./pilot/prepare.sh    # what Calque needs in the database, accounts and tasks
